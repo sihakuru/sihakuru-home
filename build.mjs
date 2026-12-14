@@ -18,8 +18,14 @@ const clip = (t, n = 160) => (t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/
 const pages = [
   {
     file: "harshana.html", path: "/harshana", view: "founder",
-    title: "Harshana Rajapaksha · Founder & CEO, Sihakuru",
-    desc: "Creative designer, filmmaker and visual storyteller. Founder & CEO of Sihakuru, a branding and content studio in Sri Lanka.",
+    title: "Harshana Rajapaksha · Co-founder & CEO, Sihakuru",
+    desc: "Creative designer, filmmaker and visual storyteller. Co-founder & CEO of Sihakuru, a branding and content studio in Sri Lanka.",
+  },
+  {
+    file: "isuru.html", path: "/isuru", view: "isuru",
+    title: "Isuru Jayalath · Co-founder, Sihakuru",
+    desc: "Brand identity planner and artist. Co-founder of Sihakuru, a branding and content studio in Sri Lanka.",
+    image: "/assets/isuru.webp",
   },
   {
     file: "brands.html", path: "/brands", view: "brands",
