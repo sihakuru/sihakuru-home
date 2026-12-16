@@ -455,6 +455,26 @@ footer{padding:40px 0 28px}
 /* reduced-motion: keep loops and fades, drop travel, blur, scale and inertia */
 .calm .rv,.calm .hero .ld{translate:0 0!important;filter:none!important}
 .calm .ui .k{animation:none}
+.kchips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:30px}
+.kchips>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;container-type:inline-size;font-size:14px;line-height:1.4;color:var(--mut);transform:rotate(var(--t));animation:kbob 4s ease-in-out var(--d) infinite;transition:box-shadow .3s}
+.kchips>div:hover{animation:kpop .5s cubic-bezier(.3,1.6,.5,1) forwards;box-shadow:0 18px 34px -18px rgba(240,64,43,.45)}
+.kchips b{display:block;font:700 clamp(18px,17cqi,28px)/1.1 Geist,Inter,sans-serif;white-space:nowrap;letter-spacing:-.03em;color:var(--ink);margin-bottom:4px}
+@keyframes kbob{0%,100%{transform:rotate(var(--t)) translateY(0)}50%{transform:rotate(var(--t)) translateY(-6px)}}
+@keyframes kpop{to{transform:rotate(0) translateY(-8px) scale(1.04)}}
+.kidv{border-radius:24px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line);background:#14110e;position:relative}
+.kidv video,.kid .m video,.kid .m img{display:block;width:100%;height:100%;object-fit:cover}
+.kidv .pill{position:absolute;left:14px;top:14px;margin:0}
+.kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;margin-top:64px;padding-inline:6px}
+.kid{display:flex;flex-direction:column;padding:12px 12px 18px;border:1px solid var(--line);border-radius:20px;background:#fff;transform:rotate(var(--t,0deg));transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.kid:hover{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:0 26px 50px -24px rgba(240,64,43,.4)}
+.kid .m{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#14110e;position:relative}
+.kid .tg{position:absolute;left:10px;top:10px;z-index:1;transform:rotate(-4deg);font:600 13px Geist,Inter,sans-serif;padding:6px 12px;border-radius:999px;background:#f6c53c;color:#14110e;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.kid small{display:block;margin:16px 6px 0;color:var(--mut);font-size:13px}
+.kid h4{margin:4px 6px 0;font:600 18px Geist,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.kid p{margin:6px 6px 0;color:var(--mut);font-size:14px;line-height:1.5}
+.kid .now{margin:14px 6px 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
+.kid .now b{color:#c25a07;font-weight:600}
+@media(max-width:720px){.kids{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:48px}}
 </style>
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Clara Villas · Sihakuru">
@@ -626,6 +646,13 @@ footer{padding:40px 0 28px}
   <div><span class="pill plain">Background</span><h2 style="margin-top:20px;font-size:clamp(30px,3.6vw,46px)">Design, film<br><span class="g">and everything between.</span></h2><p class="mut" style="margin-top:18px;max-width:46ch">With a background in interactive media, Harshana brings design, film and storytelling together in every project. As Co-founder and CEO of Sihakuru, he leads the creative direction behind each brand identity, commercial and content programme the studio delivers.</p><div class="chips" id="skills"></div></div>
   <div class="rows" id="exp" style="margin-top:0"></div>
  </div></section>
+ <section class="band" style="padding-top:0" id="childhood"><div class="wrap two" style="align-items:center">
+  <div><span class="pill plain">Where it started</span><h2 style="margin-top:20px;font-size:clamp(30px,3.6vw,46px)">Spoiler: the kid<br><span class="g">never logged off.</span></h2><p class="mut" style="margin-top:18px;max-width:46ch">Meet Harshana in 2003: mouse in hand, eyes on a chunky CRT screen, and in no hurry to give anyone else a turn. He didn't just want to play on the computer, he wanted to know how all of it worked. Twenty-something years later, that same curiosity runs a whole creative studio. Not bad for a kid who wouldn't share the keyboard.</p>
+  <div class="kchips" id="kfacts"></div></div>
+  <div class="kidv"><video src="/assets/childhood/screen.mp4" poster="/assets/childhood/screen.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Harshana as a child using the family computer, 2003"></video><span class="pill plain">Home tape · 2003</span></div>
+ </div>
+ <div class="wrap"><div class="kids" id="kids"></div>
+ <p class="c mut" style="margin-top:40px;font-size:17px">Same kid. Bigger toys. <b style="color:var(--ink)">Now he builds brands.</b></p></div></section>
  <section class="band" style="padding-top:0"><div class="wrap">
   <div class="c"><span class="pill plain">Beyond the studio</span><h2 style="margin-top:20px;font-size:clamp(30px,3.6vw,46px)">Also creating</h2></div>
   <div class="vens" id="vens"></div>
@@ -739,6 +766,15 @@ $("#skills").innerHTML=skills.map(s=>`<span>${s}</span>`).join("");
 $("#iexp").innerHTML=iexp.map(e=>`<div><div><b>${e[0]}</b>${e[1]?`<p>${e[1]}</p>`:""}</div><span>${e[2]}</span></div>`).join("");
 $("#iskills").innerHTML=iskills.map(s=>`<span>${s}</span>`).join("");
 const FB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v7h4v-7h3l1-4h-4V8z"/></svg>',IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2"/></svg>';
+const kfacts=[["2003","First boss level: the family PC","Level 1"],["Countless","\u201cHow does this work?\u201d questions asked","and counting"],["1","Creative studio built on all that curiosity","Sihakuru"]];
+const kct=["-1.5deg","0deg","1.5deg"];
+$("#kfacts").innerHTML=kfacts.map((e,i)=>`<div style="--t:${kct[i]};--d:${i*.6}s"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("");
+const kids=[["game",0,"Level 1: Pixels","Accidental colour student","Hours of computer games on a chunky CRT. Turns out he was quietly studying colour, motion and timing.","Motion graphics & reels"],
+["hammer",0,"Chief engineer","Hammer first, plan later","One hammer, one nail and a lot of confidence. If it could be built, he was building it.","Brands built from scratch"],
+["trucks",0,"Producer, age 4","His first big production","Trucks lined up, scenes staged, everyone in position. The crew was plastic, but the vision was real.","Sihakuru Labs productions"]];
+const kt=["-1.4deg","1.2deg","-1deg"];
+$("#kids").innerHTML=kids.map((k,i)=>`<div class="kid" style="--t:${kt[i]}"><div class="m"><span class="tg">${k[2]}</span>${k[1]?`<img src="/assets/childhood/${k[0]}.jpg" alt="${k[3]}" loading="lazy" decoding="async">`:`<video src="/assets/childhood/${k[0]}.mp4" poster="/assets/childhood/${k[0]}.jpg" autoplay muted loop playsinline preload="none" aria-label="${k[3]}"></video>`}</div><h4 style="margin-top:16px">${k[3]}</h4><p>${k[4]}</p><div class="now">Now \u2192 <b>${k[5]}</b></div></div>`).join("");
+{const kio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px"});document.querySelectorAll("#childhood video").forEach(v=>kio.observe(v))}
 $("#vens").innerHTML=vens.map(v=>`<div class="ven"><img src="/assets/vens/${v[2]}.webp" alt="${v[0]}" width="80" height="80" loading="lazy" decoding="async"><h4>${v[0]}</h4><p>${v[1]}</p><div class="vsoc"><a href="${v[3]}" target="_blank" rel="noopener" aria-label="${v[0]} on Facebook">${FB}Facebook</a><a href="${v[4]}" target="_blank" rel="noopener" aria-label="${v[0]} on Instagram">${IG}Instagram</a></div></div>`).join("");
 $("#yr").textContent=new Date().getFullYear();
 
@@ -756,7 +792,7 @@ const vIO=new IntersectionObserver(e=>{e[0].isIntersecting?hv.play().catch(()=>{
  new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen&&!rq&&!hold&&!document.documentElement.classList.contains("calm")){t0=performance.now()-(parseFloat(nav.querySelector(".on .pr i")?.style.width)||0)/100*DUR;rq=requestAnimationFrame(step)}}),{threshold:.35}).observe(sec);
  show(0)}
 /* reveal on scroll */
-const RV=[".band .c",".sub",".logos>*",".fgrid2>*",".bento figure",".sys .sc",".fcard",".stat",".ctabox",".trust",".stabs",".spanel",".rows>div",".chips",".vens>*",".fgrid>*",".cgrid",".btsg img",".tags",".tcard"];
+const RV=[".band .c",".sub",".logos>*",".fgrid2>*",".bento figure",".sys .sc",".fcard",".stat",".ctabox",".trust",".stabs",".spanel",".rows>div",".chips",".vens>*",".kids>*",".fgrid>*",".cgrid",".btsg img",".tags",".tcard"];
 const markRV=root=>{RV.forEach(q=>root.querySelectorAll(q).forEach((el,i)=>{if(el.closest(".hero")&&!el.closest(".trust"))return;if(el.classList.contains("rv"))return;el.classList.add("rv");if(!el.style.getPropertyValue("--d"))el.style.setProperty("--d",(i%4)*0.09+"s");rvIO.observe(el)}))};
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
 markRV(document);
