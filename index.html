@@ -368,6 +368,16 @@ footer a:hover{color:var(--ink)}
 .vsoc a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:14px;transition:background .2s,border-color .2s}
 .vsoc a:hover{background:var(--soft);border-color:#e6d6c4}
 .vsoc svg{width:16px;height:16px;fill:currentColor}
+.ven{container-type:inline-size;grid-template-rows:auto auto 1fr}
+.vsoc{align-self:end}
+.vsoc.w3{gap:6px}.vsoc.w3 a{gap:6px;flex:1 1 auto}
+@container (max-width:309px){.vsoc.w3{flex-wrap:wrap}.vsoc.w3 a:first-child{flex-basis:100%}}
+.cz{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:22px;align-items:center;max-width:820px;margin:56px auto 0;padding:18px 26px 18px 18px;border:1px solid var(--line);border-radius:24px;background:#fff}
+.cz img{width:96px;height:96px;object-fit:cover;border-radius:16px;background:#14110e}
+.cz small{display:block;color:var(--mut);font-size:14px}
+.cz h3{margin:2px 0 4px;font:600 22px/1.2 Geist,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.cz p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+@media(max-width:720px){.cz{grid-template-columns:80px minmax(0,1fr);gap:14px;margin-top:40px;padding:14px;border-radius:20px}.cz img{width:80px;height:80px;border-radius:14px}.cz h3{font-size:18px}.cz p{font-size:14px}.cz .btn{grid-column:1/-1}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .3s,visibility .3s;z-index:50}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 @media(max-width:900px){.links,.nav .btn{display:none}.menu{display:block}.links.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:8px;border-radius:16px;background:rgba(20,17,14,.96)}.links.open a{padding:14px}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}.sc{position:relative;top:auto!important}.vens{grid-template-columns:minmax(0,1fr)}}
@@ -584,6 +594,7 @@ footer{padding:40px 0 28px}
   <div class="sub"><h3>Production &amp; social</h3><a class="pill plain" href="/production">View all →</a></div>
   <div class="logos" id="labs"></div>
   <div class="c" style="margin-top:36px"><a class="btn" href="https://portfolio.sihakuru.com">Watch our reels <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+  <div class="cz" id="cz"><img src="/assets/vens/concert.webp" alt="Concert.Storiez logo" width="96" height="96" loading="lazy" decoding="async"><div><small>A Sihakuru brand</small><h3>Concert.Storiez</h3><p>Live concert reels for organizers and artists.</p></div><a class="btn" href="https://concertstoriez.sihakuru.com" target="_blank" rel="noopener" aria-label="Visit the Concert.Storiez website">Visit website <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
  </div></section>
 
  <section class="band" id="testimonials" style="padding-top:0" hidden><div class="wrap">
@@ -663,7 +674,7 @@ footer{padding:40px 0 28px}
  <div class="fgrid">
   <div><a class="brand" href="/#top"><img src="/assets/icon-w.png" alt="Sihakuru logo">SIHAKURU</a><p class="mut" style="margin-top:16px;max-width:36ch">Branding and content studio, Sri Lanka. Home of Sihakuru Labs.</p></div>
   <div><h4>Navigate</h4><ul><li><a href="/#process">How we work</a></li><li><a href="/#services">Services</a></li><li><a href="/#work">Work</a></li><li id="tlink" hidden><a href="/#testimonials">Client stories</a></li><li><a href="/#founders">Founders</a></li></ul></div>
-  <div><h4>Get in touch</h4><ul><li><a href="mailto:hello@sihakuru.com">hello@sihakuru.com</a></li><li><a href="https://wa.me/94772617756">+94 77 261 7756</a></li><li><a href="https://facebook.com/Sihakuru">Facebook</a></li><li><a href="https://instagram.com/sihakuru">Instagram</a></li><li><a href="https://www.linkedin.com/company/sihakuru/">LinkedIn</a></li><li><a href="https://portfolio.sihakuru.com">Reels portfolio</a></li></ul></div>
+  <div><h4>Get in touch</h4><ul><li><a href="mailto:hello@sihakuru.com">hello@sihakuru.com</a></li><li><a href="https://wa.me/94772617756">+94 77 261 7756</a></li><li><a href="https://facebook.com/Sihakuru">Facebook</a></li><li><a href="https://instagram.com/sihakuru">Instagram</a></li><li><a href="https://www.linkedin.com/company/sihakuru/">LinkedIn</a></li><li><a href="https://portfolio.sihakuru.com">Reels portfolio</a></li><li><a href="https://concertstoriez.sihakuru.com">Concert.Storiez</a></li></ul></div>
  </div>
  <div class="fine"><span>© <span id="yr"></span> Sihakuru. All rights reserved.</span><span>sihakuru.com</span></div>
 </div></footer>
@@ -741,7 +752,7 @@ const exp=[["Co-founder & CEO, Sihakuru","Leading creative direction across bran
 const iexp=[["Co-founder, Sihakuru","Brand identity planning, sketching and the artistic side of every identity.","Now"],["Graduate, University of Sri Jayewardenepura","","Degree"]];
 const iskills=["Brand identity planning","Concept sketching","Logo design","Art direction"];
 const skills=["Brand identity","Graphic design","Creative direction","Motion graphics","Video editing","Cinematography","Photography","Social media"];
-const vens=[["Stories by Harshana","Photography and film: people, places and moments.","stories","https://www.facebook.com/StoriesbyHarshana","https://www.instagram.com/storiesbyharshana/"],["RawTrails by Harshana","Hikes, camps and random adventures across Sri Lanka.","rawtrails","https://www.facebook.com/RawTrailsByHarshana","https://www.instagram.com/rawtrailsbyharshana/"],["Concert.Storiez","Live music and event reels, on camera and mobile.","concert","https://www.facebook.com/Concert.Storiez","https://www.instagram.com/concert.storiez/"]];
+const vens=[["Stories by Harshana","Photography and film: people, places and moments.","stories","https://www.facebook.com/StoriesbyHarshana","https://www.instagram.com/storiesbyharshana/"],["RawTrails by Harshana","Hikes, camps and random adventures across Sri Lanka.","rawtrails","https://www.facebook.com/RawTrailsByHarshana","https://www.instagram.com/rawtrailsbyharshana/"],["Concert.Storiez","Live music and event reels, on camera and mobile.","concert","https://www.facebook.com/Concert.Storiez","https://www.instagram.com/concert.storiez/","https://concertstoriez.sihakuru.com"]];
 
 const ctile=([f,n,d])=>{const t=n.replace(/&/g,"&amp;");return `<div class="ct${d?" dk":""}${d===2?" bk":""}${SQ.has(f)?" sq":""}" title="${t}"><img src="/assets/clients/${f}.webp" alt="${t}" width="148" height="80" loading="lazy" decoding="async"></div>`};
 {const h=Math.ceil(marq.length/2),a=marq.slice(0,h),b=marq.slice(h);$("#m1").innerHTML=[...a,...a].map(ctile).join("");$("#m2").innerHTML=[...b,...b].map(ctile).join("")}
@@ -764,7 +775,7 @@ $("#exp").innerHTML=exp.map(e=>`<div><div><b>${e[0]}</b><p>${e[1]}</p></div><spa
 $("#skills").innerHTML=skills.map(s=>`<span>${s}</span>`).join("");
 $("#iexp").innerHTML=iexp.map(e=>`<div><div><b>${e[0]}</b>${e[1]?`<p>${e[1]}</p>`:""}</div><span>${e[2]}</span></div>`).join("");
 $("#iskills").innerHTML=iskills.map(s=>`<span>${s}</span>`).join("");
-const FB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v7h4v-7h3l1-4h-4V8z"/></svg>',IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2"/></svg>';
+const WB='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg>',FB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v7h4v-7h3l1-4h-4V8z"/></svg>',IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2"/></svg>';
 const kfacts=[["2003","First boss level: the family PC","Level 1"],["Countless","\u201cHow does this work?\u201d questions asked","and counting"],["1","Creative studio built on all that curiosity","Sihakuru"]];
 const kct=["-1.5deg","0deg","1.5deg"];
 $("#kfacts").innerHTML=kfacts.map((e,i)=>`<div style="--t:${kct[i]};--d:${i*.6}s"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("");
@@ -774,7 +785,7 @@ const kids=[["game",0,"Level 1: Pixels","Accidental colour student","Hours of co
 const kt=["-1.4deg","1.2deg","-1deg"];
 $("#kids").innerHTML=kids.map((k,i)=>`<div class="kid" style="--t:${kt[i]}"><div class="m"><span class="tg">${k[2]}</span>${k[1]?`<img src="/assets/childhood/${k[0]}.jpg" alt="${k[3]}" loading="lazy" decoding="async">`:`<video src="/assets/childhood/${k[0]}.mp4" poster="/assets/childhood/${k[0]}.jpg" autoplay muted loop playsinline preload="none" aria-label="${k[3]}"></video>`}</div><h4 style="margin-top:16px">${k[3]}</h4><p>${k[4]}</p><div class="now">Now \u2192 <b>${k[5]}</b></div></div>`).join("");
 {const kio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px"});document.querySelectorAll("#childhood video").forEach(v=>kio.observe(v))}
-$("#vens").innerHTML=vens.map(v=>`<div class="ven"><img src="/assets/vens/${v[2]}.webp" alt="${v[0]}" width="80" height="80" loading="lazy" decoding="async"><h4>${v[0]}</h4><p>${v[1]}</p><div class="vsoc"><a href="${v[3]}" target="_blank" rel="noopener" aria-label="${v[0]} on Facebook">${FB}Facebook</a><a href="${v[4]}" target="_blank" rel="noopener" aria-label="${v[0]} on Instagram">${IG}Instagram</a></div></div>`).join("");
+$("#vens").innerHTML=vens.map(v=>`<div class="ven"><img src="/assets/vens/${v[2]}.webp" alt="${v[0]}" width="80" height="80" loading="lazy" decoding="async"><h4>${v[0]}</h4><p>${v[1]}</p><div class="vsoc${v[5]?" w3":""}">${v[5]?`<a href="${v[5]}" target="_blank" rel="noopener" aria-label="${v[0]} website">${WB}Website</a>`:""}<a href="${v[3]}" target="_blank" rel="noopener" aria-label="${v[0]} on Facebook">${FB}Facebook</a><a href="${v[4]}" target="_blank" rel="noopener" aria-label="${v[0]} on Instagram">${IG}Instagram</a></div></div>`).join("");
 $("#yr").textContent=new Date().getFullYear();
 
 /* hero video */
@@ -791,7 +802,7 @@ const vIO=new IntersectionObserver(e=>{e[0].isIntersecting?hv.play().catch(()=>{
  new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen&&!rq&&!hold&&!document.documentElement.classList.contains("calm")){t0=performance.now()-(parseFloat(nav.querySelector(".on .pr i")?.style.width)||0)/100*DUR;rq=requestAnimationFrame(step)}}),{threshold:.35}).observe(sec);
  show(0)}
 /* reveal on scroll */
-const RV=[".band .c",".sub",".logos>*",".fgrid2>*",".bento figure",".sys .sc",".fcard",".stat",".ctabox",".trust",".stabs",".spanel",".rows>div",".chips",".vens>*",".kids>*",".fgrid>*",".cgrid",".btsg img",".tags",".tcard"];
+const RV=[".band .c",".sub",".cz",".logos>*",".fgrid2>*",".bento figure",".sys .sc",".fcard",".stat",".ctabox",".trust",".stabs",".spanel",".rows>div",".chips",".vens>*",".kids>*",".fgrid>*",".cgrid",".btsg img",".tags",".tcard"];
 const markRV=root=>{RV.forEach(q=>root.querySelectorAll(q).forEach((el,i)=>{if(el.closest(".hero")&&!el.closest(".trust"))return;if(el.classList.contains("rv"))return;el.classList.add("rv");if(!el.style.getPropertyValue("--d"))el.style.setProperty("--d",(i%4)*0.09+"s");rvIO.observe(el)}))};
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
 markRV(document);
